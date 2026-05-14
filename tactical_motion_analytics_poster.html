@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tactical Motion Analytics Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0f1e;
+    font-family: 'Barlow', sans-serif;
+    color: #e8eaf0;
+    width: 900px;
+    min-height: 1270px;
+  }
+
+  .poster {
+    width: 900px;
+    background: #0a0f1e;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0a0f1e 0%, #0d1a3a 50%, #0a1529 100%);
+    padding: 28px 36px 22px;
+    border-bottom: 3px solid #1a3a6e;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(30,80,160,0.35) 0%, transparent 70%);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 120px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,160,120,0.18) 0%, transparent 70%);
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative; z-index: 1;
+  }
+
+  .title-block { flex: 1; }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4db8a0;
+    margin-bottom: 6px;
+  }
+
+  h1.main-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+  }
+
+  h1.main-title span {
+    color: #4db8a0;
+  }
+
+  .subtitle {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: #9ab0cc;
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+    max-width: 560px;
+  }
+
+  .header-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: 20px;
+  }
+
+  .meta-badge {
+    background: rgba(77,184,160,0.15);
+    border: 1px solid rgba(77,184,160,0.4);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #4db8a0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 0;
+    margin-top: 18px;
+    position: relative; z-index: 1;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 14px;
+  }
+
+  .stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 0 12px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #4db8a0;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    color: #7a94b0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+
+  /* ── RESEARCH QUESTION BANNER ── */
+  .rq-banner {
+    background: #0f1d38;
+    border-top: 2px solid #4db8a0;
+    border-bottom: 1px solid #1a3a6e;
+    padding: 10px 36px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .rq-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4db8a0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    white-space: nowrap;
+  }
+
+  .rq-text {
+    font-size: 13px;
+    color: #c8d8e8;
+    font-style: italic;
+  }
+
+  .rq-text strong { color: #7fd4c0; font-style: normal; font-weight: 600; }
+
+  /* ── MAIN BODY ── */
+  .body {
+    padding: 20px 20px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 12px;
+  }
+
+  /* ── PIPELINE STEPS ── */
+  .pipeline-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  .step-card {
+    background: #0e1a32;
+    border: 1px solid #1e3358;
+    border-top: 3px solid;
+    border-radius: 6px;
+    padding: 12px 10px;
+  }
+
+  .step-card:nth-child(1) { border-top-color: #4db8a0; }
+  .step-card:nth-child(2) { border-top-color: #3d9be8; }
+  .step-card:nth-child(3) { border-top-color: #f0a830; }
+  .step-card:nth-child(4) { border-top-color: #e05c8a; }
+  .step-card:nth-child(5) { border-top-color: #7c6fe0; }
+
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.25;
+    float: right;
+  }
+
+  .step-card:nth-child(1) .step-num { color: #4db8a0; }
+  .step-card:nth-child(2) .step-num { color: #3d9be8; }
+  .step-card:nth-child(3) .step-num { color: #f0a830; }
+  .step-card:nth-child(4) .step-num { color: #e05c8a; }
+  .step-card:nth-child(5) .step-num { color: #7c6fe0; }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    clear: both;
+  }
+
+  .step-card:nth-child(1) .step-title { color: #4db8a0; }
+  .step-card:nth-child(2) .step-title { color: #3d9be8; }
+  .step-card:nth-child(3) .step-title { color: #f0a830; }
+  .step-card:nth-child(4) .step-title { color: #e05c8a; }
+  .step-card:nth-child(5) .step-title { color: #7c6fe0; }
+
+  .step-body {
+    font-size: 11px;
+    color: #8ea8c4;
+    line-height: 1.5;
+  }
+
+  .step-body .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 4px;
+  }
+
+  .step-body .item::before {
+    content: '›';
+    color: #4a7aaa;
+    font-size: 13px;
+    line-height: 1.3;
+    flex-shrink: 0;
+  }
+
+  .step-output {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #1e3358;
+    font-size: 10px;
+    color: #4a6a8a;
+    font-style: italic;
+  }
+
+  /* ── EXPERIMENTS SECTION ── */
+  .experiments-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .exp-card {
+    background: #0e1a32;
+    border: 1px solid #1e3358;
+    border-radius: 6px;
+    padding: 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .exp-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .exp-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 3px 7px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .exp-badge.green { background: rgba(77,184,160,0.2); color: #4db8a0; border: 1px solid rgba(77,184,160,0.4); }
+  .exp-badge.blue { background: rgba(61,155,232,0.2); color: #3d9be8; border: 1px solid rgba(61,155,232,0.4); }
+  .exp-badge.orange { background: rgba(240,168,48,0.2); color: #f0a830; border: 1px solid rgba(240,168,48,0.4); }
+  .exp-badge.pink { background: rgba(224,92,138,0.2); color: #e05c8a; border: 1px solid rgba(224,92,138,0.4); }
+  .exp-badge.purple { background: rgba(124,111,224,0.2); color: #7c6fe0; border: 1px solid rgba(124,111,224,0.4); }
+
+  .exp-title {
+    font-family: 'Barlow Semi Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #c8d8e8;
+  }
+
+  .exp-body {
+    font-size: 11px;
+    color: #8ea8c4;
+    line-height: 1.5;
+  }
+
+  .exp-result {
+    background: rgba(77,184,160,0.08);
+    border: 1px solid rgba(77,184,160,0.2);
+    border-radius: 4px;
+    padding: 7px 9px;
+    margin-top: 4px;
+  }
+
+  .exp-result .label {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #4db8a0;
+    margin-bottom: 3px;
+  }
+
+  .exp-result .value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    color: #7fd4c0;
+  }
+
+  .exp-result .unit {
+    font-size: 12px;
+    font-weight: 500;
+    color: #4db8a0;
+    margin-left: 2px;
+  }
+
+  .exp-result .desc {
+    font-size: 10px;
+    color: #6a8aaa;
+    margin-top: 2px;
+  }
+
+  /* Cluster visualization */
+  .cluster-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .cluster-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .cluster-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .cluster-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #c0d0e0;
+    min-width: 90px;
+  }
+
+  .cluster-bar-wrap {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .cluster-bar {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .cluster-stat {
+    font-size: 10px;
+    color: #6a8aaa;
+    min-width: 48px;
+    text-align: right;
+  }
+
+  /* PCA scree chart */
+  .scree-chart { margin-top: 6px; }
+
+  .scree-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    height: 60px;
+  }
+
+  .scree-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex: 1;
+  }
+
+  .scree-bar {
+    width: 100%;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .scree-bar-label {
+    font-size: 9px;
+    color: #6a8aaa;
+  }
+
+  .scree-bar-pct {
+    font-size: 9px;
+    font-weight: 600;
+    color: #9ab0cc;
+  }
+
+  /* ── BOTTOM ROW ── */
+  .bottom-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  /* Validation card */
+  .validation-card {
+    background: #0e1a32;
+    border: 1px solid #1e3358;
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .section-heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #4db8a0;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-heading::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: #4db8a0;
+    border-radius: 1px;
+  }
+
+  .check-list { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+  .check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 11px;
+    color: #8ea8c4;
+    line-height: 1.4;
+  }
+
+  .check-icon {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: rgba(77,184,160,0.2);
+    border: 1px solid #4db8a0;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 9px;
+    color: #4db8a0;
+    margin-top: 1px;
+  }
+
+  /* Lessons card */
+  .lessons-card {
+    background: #0e1a32;
+    border: 1px solid #1e3358;
+    border-radius: 6px;
+    padding: 12px;
+  }
+
+  .lesson-item {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 11px;
+    color: #8ea8c4;
+    line-height: 1.4;
+  }
+
+  .lesson-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    color: #3d9be8;
+    min-width: 16px;
+    line-height: 1.2;
+  }
+
+  /* Tech + footer card */
+  .tech-card {
+    background: #0e1a32;
+    border: 1px solid #1e3358;
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tech-pill {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ab0cc;
+  }
+
+  .why-matters {
+    font-size: 11px;
+    color: #8ea8c4;
+    line-height: 1.5;
+    border-top: 1px solid #1e3358;
+    padding-top: 10px;
+  }
+
+  .why-matters strong { color: #4db8a0; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #060c1a;
+    border-top: 1px solid #1a3a6e;
+    padding: 12px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-size: 11px;
+    color: #4a6a8a;
+    line-height: 1.6;
+  }
+
+  .footer-left strong { color: #7a9ab8; }
+
+  .footer-center {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #4db8a0;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-right {
+    font-size: 11px;
+    color: #4a6a8a;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .footer-right strong { color: #7a9ab8; }
+
+  /* Divider within cards */
+  .card-divider {
+    height: 1px;
+    background: #1e3358;
+    margin: 8px 0;
+  }
+
+  /* Mini recommendation diagram */
+  .rec-diagram {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .rec-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rec-cluster {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .rec-name {
+    font-size: 10px;
+    color: #9ab0cc;
+    min-width: 85px;
+  }
+
+  .arrow-track {
+    flex: 1;
+    height: 4px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 2px;
+    position: relative;
+    overflow: visible;
+  }
+
+  .arrow-fill {
+    height: 100%;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .arrow-head {
+    position: absolute;
+    right: -5px;
+    top: -4px;
+    width: 0; height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 8px solid;
+  }
+
+  .rec-label {
+    font-size: 9px;
+    color: #6a8aaa;
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .gold-star {
+    font-size: 14px;
+    margin-left: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="title-block">
+        <div class="eyebrow">DATA 300 · Spring 2026 · Dickinson College</div>
+        <h1 class="main-title">Tactical <span>Motion</span><br>Analytics</h1>
+        <div class="subtitle">Leveraging Machine Learning for Player Speed &amp; Positioning Optimization — PCA, K-Means Clustering &amp; Validation via Plus/Minus</div>
+      </div>
+      <div class="header-meta">
+        <div class="meta-badge">668K+ Records</div>
+        <div class="meta-badge">1,560 Players</div>
+        <div class="meta-badge">13 Features</div>
+        <div class="meta-badge">9 Seasons</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item">
+        <div class="stat-num">43.8%</div>
+        <div class="stat-label">Variance in PC1</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">70.9%</div>
+        <div class="stat-label">2-Component Variance</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">r = 0.37</div>
+        <div class="stat-label">PC1 vs Plus/Minus</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">k = 3</div>
+        <div class="stat-label">Optimal Clusters</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">p &lt; .0001</div>
+        <div class="stat-label">Statistical Significance</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESEARCH QUESTION BANNER -->
+  <div class="rq-banner">
+    <div class="rq-label">The Question</div>
+    <div class="rq-text">Can ML extract meaningful <strong>positioning &amp; speed patterns</strong> from player data to generate <strong>actionable tactical recommendations</strong>?</div>
+  </div>
+
+  <!-- MAIN BODY -->
+  <div class="body">
+
+    <!-- PIPELINE STEPS -->
+    <div class="pipeline-row">
+
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-title">Data Pipeline</div>
+        <div class="step-body">
+          <div class="item">668,629 player-game records from NBA games_details (Kaggle)</div>
+          <div class="item">13 features: pts, reb, ast, stl, blk, to, pm, fg%, ft%, oreb, dreb, min</div>
+          <div class="item">Filtered: ≥5 min/game, ≥20 games → 1,560 unique players</div>
+          <div class="item">Minutes parsed from string (e.g. "18:06") → float</div>
+        </div>
+        <div class="step-output">Output: player_aggregated.csv · 1,560 rows · 13 features</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-title">Feature Engineering</div>
+        <div class="step-body">
+          <div class="item">Per-player season means across all filtered game appearances</div>
+          <div class="item">Z-score normalization (StandardScaler) before PCA</div>
+          <div class="item">Salary cap % proxy via plus/minus as external validation</div>
+          <div class="item">No positional labels used — fully unsupervised</div>
+        </div>
+        <div class="step-output">Output: player_features_scaled.csv · normalized matrix</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-title">PCA Reduction</div>
+        <div class="step-body">
+          <div class="item">Full 13-component PCA for scree plot &amp; variance decomposition</div>
+          <div class="item">2-component PCA for clustering &amp; visualization</div>
+          <div class="item">PC1 = overall performance axis (all features load positive)</div>
+          <div class="item">PC2 = positional style axis (interior vs. perimeter)</div>
+        </div>
+        <div class="step-output">Output: pca_scores.csv · 2D embedding per player</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div class="step-title">K-Means Clustering</div>
+        <div class="step-body">
+          <div class="item">Sweep k = 3–8 on PCA space; elbow + silhouette selection</div>
+          <div class="item">Optimal k = 3 (silhouette = 0.430, sharpest elbow)</div>
+          <div class="item">3 archetypes: Stars/Starters, Bench/Role, Interior Bigs</div>
+          <div class="item">Centroid interpretation via original feature heatmap</div>
+        </div>
+        <div class="step-output">Output: players_clustered.csv · labels + centroids</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div class="step-title">Recommendation</div>
+        <div class="step-body">
+          <div class="item">PC1 validated against average plus/minus (r = 0.37, p &lt; .0001)</div>
+          <div class="item">Cluster 0 centroid = target (highest avg plus/minus)</div>
+          <div class="item">Vector = direction from player's PC position → elite centroid</div>
+          <div class="item">Elite validation: Curry, Embiid, Leonard, Green, Duncan in upper-right</div>
+        </div>
+        <div class="step-output">Output: recommendation_vectors.csv · trade_value.csv</div>
+      </div>
+
+    </div>
+
+    <!-- EXPERIMENTS -->
+    <div class="experiments-row">
+
+      <!-- Experiment 1: PCA Variance -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-badge green">Exp 1</div>
+          <div class="exp-title">PCA Variance Decomposition</div>
+        </div>
+        <div class="exp-body">Does player performance have a low-dimensional structure?</div>
+        <div class="scree-chart">
+          <div class="scree-bars">
+            <div class="scree-bar-wrap">
+              <div class="scree-bar-pct">43.8%</div>
+              <div class="scree-bar" style="height:52px;background:#4db8a0;"></div>
+              <div class="scree-bar-label">PC1</div>
+            </div>
+            <div class="scree-bar-wrap">
+              <div class="scree-bar-pct">27.1%</div>
+              <div class="scree-bar" style="height:32px;background:#3d9be8;"></div>
+              <div class="scree-bar-label">PC2</div>
+            </div>
+            <div class="scree-bar-wrap">
+              <div class="scree-bar-pct">9.4%</div>
+              <div class="scree-bar" style="height:11px;background:#2a6a9a;"></div>
+              <div class="scree-bar-label">PC3</div>
+            </div>
+            <div class="scree-bar-wrap">
+              <div class="scree-bar-pct">6.2%</div>
+              <div class="scree-bar" style="height:7px;background:#1e4a72;"></div>
+              <div class="scree-bar-label">PC4</div>
+            </div>
+            <div class="scree-bar-wrap">
+              <div class="scree-bar-pct">4.1%</div>
+              <div class="scree-bar" style="height:5px;background:#1a3a5a;"></div>
+              <div class="scree-bar-label">PC5</div>
+            </div>
+            <div class="scree-bar-wrap">
+              <div class="scree-bar-pct">3.3%</div>
+              <div class="scree-bar" style="height:4px;background:#162d48;"></div>
+              <div class="scree-bar-label">PC6</div>
+            </div>
+          </div>
+        </div>
+        <div class="exp-result">
+          <div class="label">2-Component Total</div>
+          <div class="value">70.9%<span class="unit">variance explained</span></div>
+          <div class="desc">Steep drop after PC2 confirms 2D structure is sufficient</div>
+        </div>
+      </div>
+
+      <!-- Experiment 2: Biplot -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-badge blue">Exp 2</div>
+          <div class="exp-title">PCA Biplot — Feature Loading</div>
+        </div>
+        <div class="exp-body">What do the two principal components represent in basketball terms?</div>
+        <div class="card-divider"></div>
+        <div style="font-size:11px;color:#8ea8c4;line-height:1.5;">
+          <div style="margin-bottom:5px;"><span style="color:#4db8a0;font-weight:600;">PC1 (general axis):</span> All 13 features load positively → higher PC1 = better across all dimensions. Stars occupy upper right.</div>
+          <div><span style="color:#3d9be8;font-weight:600;">PC2 (style axis):</span> oreb, blk, reb load <em>up</em> (interior) · fg3%, ast, stl load <em>down</em> (perimeter). Cleanly separates bigs from guards.</div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <div style="flex:1;background:rgba(77,184,160,0.1);border:1px solid rgba(77,184,160,0.25);border-radius:4px;padding:6px;text-align:center;">
+            <div style="font-size:9px;color:#4db8a0;font-weight:700;text-transform:uppercase;letter-spacing:1px;">+PC1</div>
+            <div style="font-size:11px;color:#9ab0cc;margin-top:2px;">Overall skill / volume</div>
+          </div>
+          <div style="flex:1;background:rgba(61,155,232,0.1);border:1px solid rgba(61,155,232,0.25);border-radius:4px;padding:6px;text-align:center;">
+            <div style="font-size:9px;color:#3d9be8;font-weight:700;text-transform:uppercase;letter-spacing:1px;">+PC2</div>
+            <div style="font-size:11px;color:#9ab0cc;margin-top:2px;">Interior / big-man style</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experiment 3: Clustering -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div class="exp-badge orange">Exp 3</div>
+          <div class="exp-title">K-Means Archetypes</div>
+        </div>
+        <div class="exp-body">Silhouette = <strong style="color:#f0a830;">0.430</strong> at k = 3 — highest score, sharpest elbow</div>
+        <div class="cluster-visual">
+          <div class="cluster-row">
+            <div class="cluster-dot" style="background:#4db8a0;"></div>
+            <div class="cluster-name" style="font-size:10px;">Stars &amp; Starters</div>
+            <div class="cluster-bar-wrap">
+              <div class="cluster-bar-fill" style="height:8px;width:85%;background:#4db8a0;border-radius:4px;"></div>
+            </div>
+            <div class="cluster-stat">+0.29 pm</div>
+          </div>
+          <div style="font-size:10px;color:#6a8aaa;margin-left:17px;margin-bottom:3px;">29.7 min · 14.2 pts · 3.5 ast</div>
+          <div class="cluster-row">
+            <div class="cluster-dot" style="background:#7c6fe0;"></div>
+            <div class="cluster-name" style="font-size:10px;">Bench &amp; Role</div>
+            <div class="cluster-bar-wrap">
+              <div class="cluster-bar-fill" style="height:8px;width:38%;background:#7c6fe0;border-radius:4px;"></div>
+            </div>
+            <div class="cluster-stat">-1.08 pm</div>
+          </div>
+          <div style="font-size:10px;color:#6a8aaa;margin-left:17px;margin-bottom:3px;">17.7 min · 6.1 pts</div>
+          <div class="cluster-row">
+            <div class="cluster-dot" style="background:#3d9be8;"></div>
+            <div class="cluster-name" style="font-size:10px;">Interior / Bigs</div>
+            <div class="cluster-bar-wrap">
+              <div class="cluster-bar-fill" style="height:8px;width:55%;background:#3d9be8;border-radius:4px;"></div>
+            </div>
+            <div class="cluster-stat">5.7 reb</div>
+          </div>
+          <div style="font-size:10px;color:#6a8aaa;margin-left:17px;">20.6 min · 0.86 blk · high reb%</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- BOTTOM ROW -->
+    <div class="bottom-row">
+
+      <!-- Experiment 4: Validation -->
+      <div class="validation-card">
+        <div class="section-heading">Exp 4 · PC1 Validation</div>
+        <div class="exp-result" style="margin-bottom:10px;">
+          <div class="label">Pearson Correlation</div>
+          <div class="value">r = 0.37<span class="unit">vs plus/minus</span></div>
+          <div class="desc">p &lt; 0.0001 · 1,560 players · unsupervised signal</div>
+        </div>
+        <ul class="check-list">
+          <li><div class="check-icon">✓</div>Curry, Embiid, Leonard, Green, Duncan all in upper-right quadrant — correctly identified without any label supervision</li>
+          <li><div class="check-icon">✓</div>Positive correlation despite plus/minus being team-dependent (noisy) — suggests true relationship is stronger with RAPM/RPM</li>
+          <li><div class="check-icon">✓</div>PC1 constructed from structure alone — no efficiency signal used — yet correlation emerges organically</li>
+        </ul>
+        <div class="card-divider"></div>
+        <div class="section-heading" style="margin-top:4px;">Exp 5 · Recommendation Vectors</div>
+        <div class="rec-diagram">
+          <div style="font-size:10px;color:#6a8aaa;margin-bottom:2px;">Arrow length = distance from elite-tier centroid ★</div>
+          <div class="rec-row">
+            <div class="rec-cluster" style="background:#7c6fe0;"></div>
+            <div class="rec-name">Bench / Role</div>
+            <div class="arrow-track">
+              <div class="arrow-fill" style="width:88%;background:#7c6fe0;height:100%;border-radius:2px;position:relative;">
+                <div class="arrow-head" style="border-left-color:#7c6fe0;"></div>
+              </div>
+            </div>
+            <div class="rec-label">long ↑</div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-cluster" style="background:#3d9be8;"></div>
+            <div class="rec-name">Interior / Bigs</div>
+            <div class="arrow-track">
+              <div class="arrow-fill" style="width:60%;background:#3d9be8;height:100%;border-radius:2px;position:relative;">
+                <div class="arrow-head" style="border-left-color:#3d9be8;"></div>
+              </div>
+            </div>
+            <div class="rec-label">diagonal</div>
+          </div>
+          <div class="rec-row">
+            <div class="rec-cluster" style="background:#4db8a0;"></div>
+            <div class="rec-name">Stars / Starters ★</div>
+            <div class="arrow-track">
+              <div class="arrow-fill" style="width:15%;background:#4db8a0;height:100%;border-radius:2px;position:relative;">
+                <div class="arrow-head" style="border-left-color:#4db8a0;"></div>
+              </div>
+            </div>
+            <div class="rec-label">short</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lessons Learned -->
+      <div class="lessons-card">
+        <div class="section-heading">Lessons Learned</div>
+        <div class="lesson-item">
+          <div class="lesson-num">1</div>
+          <div>Feature engineering matters more than model choice — parsing minutes, filtering DNPs, and aggregating correctly drove result quality</div>
+        </div>
+        <div class="lesson-item">
+          <div class="lesson-num">2</div>
+          <div>Unsupervised learning requires domain judgment to name what the algorithm discovers — clusters don't self-label</div>
+        </div>
+        <div class="lesson-item">
+          <div class="lesson-num">3</div>
+          <div>Dimensionality reduction is essential for correlated data — raw k-means on 13 features would distort Euclidean distance</div>
+        </div>
+        <div class="lesson-item">
+          <div class="lesson-num">4</div>
+          <div>External validation labels are essential — plus/minus confirmed that discovered structure has real-world consequence</div>
+        </div>
+        <div class="lesson-item">
+          <div class="lesson-num">5</div>
+          <div>Visualization is a first-class output — spatial results need spatial language for coaches and players to act on them</div>
+        </div>
+        <div class="card-divider"></div>
+        <div class="section-heading">Limitations</div>
+        <div style="font-size:10px;color:#6a8aaa;line-height:1.6;">
+          Box-score aggregates only — no coordinate-level tracking · Playing time confounds clusters · Plus/minus is team-dependent · Per-36 normalization not implemented · SportVU data not publicly accessible
+        </div>
+      </div>
+
+      <!-- Technologies + Why It Matters -->
+      <div class="tech-card">
+        <div>
+          <div class="section-heading">Technologies &amp; Methods</div>
+          <div class="tech-grid">
+            <div class="tech-pill">Python</div>
+            <div class="tech-pill">pandas</div>
+            <div class="tech-pill">scikit-learn</div>
+            <div class="tech-pill">PCA</div>
+            <div class="tech-pill">K-Means</div>
+            <div class="tech-pill">matplotlib</div>
+            <div class="tech-pill">seaborn</div>
+            <div class="tech-pill">Pearson r</div>
+            <div class="tech-pill">StandardScaler</div>
+            <div class="tech-pill">silhouette score</div>
+          </div>
+        </div>
+        <div class="why-matters">
+          <strong>Why it matters —</strong> Traditional box-score statistics fail to capture the spatial and temporal dynamics of player movement. This pipeline shows that even without raw tracking data, meaningful archetypes and validated efficiency signals emerge from aggregate statistics. A player scoring 20 points may still make inefficient positional decisions — this model identifies the gap. The natural next step is applying the same pipeline to SportVU coordinate derivatives for direct measurement of the speed and positioning patterns that were the project's original motivation.
+        </div>
+        <div style="border-top:1px solid #1e3358;padding-top:8px;">
+          <div class="section-heading">Data Source</div>
+          <div style="font-size:11px;color:#6a8aaa;line-height:1.6;">NBA games_details CSV · Kaggle (nathanlauga/nba-games) · Multiple NBA seasons · 668,629 player-game records</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">
+      <strong>DATA 300 · Spring 2026</strong><br>
+      Dickinson College
+    </div>
+    <div class="footer-center">
+      Zoey Erdenebaatar
+    </div>
+    <div class="footer-right">
+      <strong>Kaggle · NBA games_details</strong><br>
+      Seasons 2016–2024
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
